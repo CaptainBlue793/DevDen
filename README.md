@@ -1,57 +1,83 @@
+<div align="center">
+
+<img src="images/logo.svg" width="96" alt="DevDen logo">
+
 # DevDen
 
-Palak Deb Patra's interactive portfolio for software engineering, AI, and machine learning, presented as a terminal workspace.
+**Palak Deb Patra's portfolio, built to look and feel like a terminal.**
 
-**[Visit the live site](https://palakdebpatra.com/)**
+<a href="https://palakdebpatra.com/"><b>▶ Visit The Site</b></a>
 
-## Explore
+<sub>React, TypeScript and Vite · <a href="docs/deployment.md">Deployment</a> · <a href="docs/content-sources.md">Content Sources</a></sub>
 
-- Browse six sections: Skills, Resume, Experience, Projects, Publications, and Activities.
-- Read project case studies with screenshots, technical details, and source links.
-- View or download the professional and academic CVs directly from the Resume section.
-- Use the site on desktop or mobile, with keyboard navigation, reduced motion support, and a theme that follows your browser preference.
+</div>
 
-Built with **React, TypeScript, and Vite**. The site is published through GitHub Pages.
+<p align="center">
+  <a href="https://palakdebpatra.com/"><img src="images/screenshot.png" width="880" alt="The DevDen welcome screen: a small television with a face, the words Step Into My DevDen, and buttons for six sections"></a>
+</p>
 
-## Live deployment
+## What's On It
 
-This repository contains the portfolio source. Pushing to `main` runs the checks here and triggers the deployment workflow in [`CaptainBlue793/captainblue793.github.io`](https://github.com/CaptainBlue793/captainblue793.github.io). That repository builds DevDen and publishes it at [palakdebpatra.com](https://palakdebpatra.com/). The workflow uses the `MAIN_SITE_DISPATCH_TOKEN` repository secret; its value is never stored in the source.
+Six sections cover Skills, Resume, Experience, Projects, Publications and Activities.
 
-Other projects can publish under the same domain using their repository paths. [Engineering Atlas](https://palakdebpatra.com/palak-engineering-atlas/) is live at `/palak-engineering-atlas/`. Its sign-in emails are sent by a separate Cloudflare Worker through Resend from `login@palakdebpatra.com`. The portfolio's contact link uses `palakdevpatra@gmail.com`; the `login@` sender is not a receiving inbox.
+- **Projects explained.** Each one has screenshots, how it works and a link to the code.
+- **CVs to read or download**, without needing a Google account.
+- **Works on phones and computers**, and with a keyboard alone.
+- **Follows your settings.** It matches your light or dark theme, and cuts the animation if you've asked
+  for less motion.
 
-See [deployment notes](docs/deployment.md) for the complete workflow and setup for future project sites.
+## Run It Locally
 
-## Run locally
+You need [Node.js](https://nodejs.org) 22.12 or newer. Then run:
 
-Requires Node.js 22.12 or newer. In PowerShell:
-
-```powershell
+```bash
 git clone https://github.com/CaptainBlue793/DevDen.git
 cd DevDen
-npm.cmd ci
-npm.cmd run dev
+npm ci
+npm run dev          # opens at http://127.0.0.1:3000
 ```
 
-Open [http://127.0.0.1:3000](http://127.0.0.1:3000). On macOS or Linux, use `npm` and `npx` in place of `npm.cmd` and `npx.cmd`.
+If PowerShell blocks `npm`, use `npm.cmd` instead.
 
-## Check changes
+## Where To Edit
 
-```powershell
-npm.cmd run lint
-npm.cmd run build
-npx.cmd playwright install chromium  # First time only
-npm.cmd test
-```
-
-`npm.cmd run build` writes the production site to `dist/`. To serve that build locally, stop the development server and run `npm.cmd run preview` on the same port.
-
-## Where to edit
-
-| Area | Location |
-| --- | --- |
-| Profile, skills, experience, projects, and CV links | [`src/content.ts`](src/content.ts) |
-| Layout and interactions | [`src/App.tsx`](src/App.tsx), [`src/styles.css`](src/styles.css) |
-| CV PDFs and page previews | [`public/`](public/) |
+| To Change | Edit |
+|---|---|
+| Profile, skills, experience, projects and CV links | [`src/content.ts`](src/content.ts) |
+| Layout and behaviour | [`src/App.tsx`](src/App.tsx) |
+| Colours and styling | [`src/styles.css`](src/styles.css) |
+| CV files and images | [`public/`](public/) |
 | Browser tests | [`tests/`](tests/) |
 
-The CVs are bundled as local PDFs so visitors can open them without Google Drive access. See [content sources](docs/content-sources.md) for provenance. Third-party icon credits are in [`public/third-party-notices.txt`](public/third-party-notices.txt).
+## Check Your Changes
+
+```bash
+npm run lint
+npm run build                       # writes the finished site to dist/
+npx playwright install chromium     # first time only
+npm test
+```
+
+To look at the finished site, stop the development server and run `npm run preview`.
+
+## How It Is Published
+
+<p align="center">
+  <img src="images/diagrams/01-publishing.svg" alt="How DevDen is published: pushing to main checks the code and also starts a workflow in the captainblue793.github.io repository, which builds DevDen and publishes it through GitHub Pages at palakdebpatra.com">
+</p>
+
+<p align="center"><sub>🟦 your change · 🟩 automatic steps · 🟧 hosting · 🟥 the live site</sub></p>
+
+1. **Push.** A push to `main` checks the code and starts publishing.
+2. **Build.** [`captainblue793.github.io`](https://github.com/CaptainBlue793/captainblue793.github.io)
+   builds DevDen from `main`.
+3. **Publish.** GitHub Pages serves it at [palakdebpatra.com](https://palakdebpatra.com/).
+
+Only pushes to `main` change the live site. The [deployment notes](docs/deployment.md) cover the setup,
+the access token it needs, and how other projects can share the domain, as
+[The Engineering Atlas](https://palakdebpatra.com/palak-engineering-atlas/) does.
+
+## Credits
+
+Third-party icons are credited in
+[`public/third-party-notices.txt`](public/third-party-notices.txt).

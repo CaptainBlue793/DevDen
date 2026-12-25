@@ -1,0 +1,11 @@
+%%{init: {"flowchart": {"nodeSpacing": 28, "rankSpacing": 40, "padding": 10}}}%%
+flowchart LR
+    PUSH(["{icon:logos:git-icon}<b>Push to main</b><br/>DevDen"]) --> CHECK["{icon:logos:github-actions}<b>Check the code</b><br/>lint + build<br/>deploy.yml"]
+    PUSH --> TRIG["{icon:logos:github-actions}<b>Start publishing</b><br/>publish-main-site.yml"]
+    TRIG --> BUILD["{icon:logos:vitejs}<b>Lint + build DevDen</b><br/>captainblue793<br/>.github.io"] --> PAGES[("{icon:logos:github-icon}<b>GitHub Pages</b>")] --> SITE["{icon:tabler:world}<b>palakdebpatra.com</b>"]
+
+%%include classes.mmd
+    class PUSH input
+    class CHECK,TRIG,BUILD process
+    class PAGES storage
+    class SITE ui
