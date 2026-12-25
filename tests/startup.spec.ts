@@ -24,7 +24,7 @@ test('original loading screen opens the profile-and-Welcome window before any co
   await expect(page.locator('.startup-line').nth(1)).toContainText('Start-Portfolio');
   await page.clock.runFor(1500);
   await expect(page.locator('.startup-line')).toHaveCount(3);
-  await expect(page.locator('.startup-output')).toHaveText('>> Palak Deb PatraPS > Start-PortfolioOpening portfolio...▌');
+  await expect(page.locator('.startup-output')).toHaveText('>> Palak Deb PatraPS > Start-PortfolioOpening Portfolio ...▌');
   await page.clock.runFor(12000);
   await expect(page).toHaveURL(/#welcome$/);
   await expect(page.locator('.startup-page')).toHaveCount(0);

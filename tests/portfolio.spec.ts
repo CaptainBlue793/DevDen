@@ -14,8 +14,8 @@ test('six formatted tabs, narrower sidebar, and stationary desktop panes', async
   const toolbar = await page.locator('.terminal-toolbar').boundingBox();
   expect(sidebar!.width / (await page.locator('.terminal-window').boundingBox())!.width).toBeCloseTo(0.25, 2);
   await expect(page.locator('.profile-command')).toContainText('Get-Portfolio');
-  await expect(page.getByRole('tabpanel')).toContainText('currently a SWE at NatWest Group');
-  await expect(page.getByRole('tabpanel')).toContainText('MCP integrations, AI observability and data parsing');
+  await expect(page.getByRole('tabpanel')).toContainText('currently working as a SWE at NatWest Group');
+  await expect(page.getByRole('tabpanel')).toContainText('MCP integrations, AI observability and Data Parsing');
   const portrait = (await page.locator('.portrait').boundingBox())!;
   expect(portrait.y + portrait.height / 2).toBeLessThan(sidebar!.y + sidebar!.height / 2);
   await page.getByRole('tab', { name: 'Projects', exact: true }).click();
@@ -249,7 +249,7 @@ test('theme switching works when browser storage is unavailable', async ({ page 
   await page.getByRole('button', { name: 'Switch to light theme', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await page.getByRole('tab', { name: 'Resume', exact: true }).click();
-  await expect(page.getByRole('tabpanel')).toContainText('AI agents for Microsoft 365');
+  await expect(page.getByRole('tabpanel')).toContainText('AI agents related to Microsoft 365');
 });
 
 for (const width of [320, 360, 390, 600, 768, 1024, 1440]) {

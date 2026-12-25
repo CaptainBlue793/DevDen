@@ -4,8 +4,8 @@ test('four selected projects expose summaries, engineering bullets, and previews
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/#portfolio');
   await page.getByRole('tab', { name: 'Projects', exact: true }).click();
-  await expect(page.locator('.section-intro')).toContainText('Claude wrote the code');
-  await expect(page.locator('.section-intro')).toContainText('I set the direction');
+  await expect(page.locator('.section-intro')).toContainText('I did not code these projects entirely by myself');
+  await expect(page.locator('.section-intro')).toContainText('I directed Claude’s work');
   const records = page.locator('.records > .record');
   await expect(records).toHaveCount(4);
   await expect(records.locator('h3').filter({ hasText: /The Engineering Atlas|Memex|CodeShift/ })).toHaveCount(3);
